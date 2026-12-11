@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 
 from textual.app import App, ComposeResult
-from textual.widgets import Header, Footer, Static, TextArea
+from textual.widgets import Header, Footer, Static, TextArea, Button
 from textual.containers import Horizontal, Vertical
 
 class JuncoApp(App):
@@ -31,6 +31,8 @@ class JuncoApp(App):
                 self.prompt_box = TextArea()
                 self.prompt_box.border_title = "My messages"
                 yield self.prompt_box
+
+                yield Button("Submit", variant="primary", compact=True)
 
                 self.tool_call_box = Static()
                 self.tool_call_box.border_title = "Tool calls"
