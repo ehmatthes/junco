@@ -5,6 +5,8 @@ from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, Static, TextArea, Button, RichLog
 from textual.containers import Horizontal, Vertical
 
+from models import openai_model
+
 class JuncoApp(App):
     """A Textual app that serves as a simple harness for AI models."""
 
@@ -19,6 +21,8 @@ class JuncoApp(App):
         super().__init__()
         self.project_dir = project_dir
         self.title = f"Junco - {self.project_dir}"
+
+        self.provider = "openai"
 
     def on_mount(self) -> None:
         """Start junco in light mode."""
@@ -56,11 +60,15 @@ class JuncoApp(App):
     def action_submit_prompt(self):
         """Submit the user's prompt to the model."""
         # Write the prompt to the running conversation.
-        msg = f"\nMe:\n{self.prompt_box.text}"
+        prompt = self.prompt_box.text
+        msg = f"\nMe:\n{prompt}"
         self.running_conv_box.write(content=msg)
 
         # Clear the prompt box.
         self.prompt_box.clear()
+
+        # Submit prompt to the model.
+        self.get_model_response(prompt)
 
 
     def action_toggle_dark(self) -> None:
@@ -69,6 +77,16 @@ class JuncoApp(App):
             self.theme = "textual-dark"
         else:
             self.theme = "textual-light"
+
+    def get_model_response(self, prompt=""):
+        """Get a response from the model."""
+        if self.provider == "openai":
+            response = openai_model.get_response(prompt)
+        
+        # Write response to the running conversation.
+        msg = f"\nModel:\n{response}"
+        self.running_conv_box.write(content=msg)
+
 
 def main():
     # Define a minimal CLI.
