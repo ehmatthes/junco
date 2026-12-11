@@ -5,7 +5,7 @@ from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, Static, TextArea, Button, RichLog
 from textual.containers import Horizontal, Vertical
 
-from models import openai_model
+from .models import openai_model
 
 class JuncoApp(App):
     """A Textual app that serves as a simple harness for AI models."""
