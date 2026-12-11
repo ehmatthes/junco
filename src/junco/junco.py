@@ -23,6 +23,8 @@ class JuncoApp(App):
         self.title = f"Junco - {self.project_dir}"
 
         self.provider = "openai"
+        if self.provider == "openai":
+            self.model = openai_model.get_model()
 
     def on_mount(self) -> None:
         """Start junco in light mode."""
@@ -80,8 +82,7 @@ class JuncoApp(App):
 
     def get_model_response(self, prompt=""):
         """Get a response from the model."""
-        if self.provider == "openai":
-            response = openai_model.get_response(prompt)
+        response = self.model.get_response(prompt)
         
         # Write response to the running conversation.
         msg = f"\nModel:\n{response}"

@@ -2,12 +2,24 @@
 
 from openai import OpenAI
 
-def get_response(prompt=""):
-    """Get a reponse to a prompt."""
-    client = OpenAI()
-    response = client.responses.create(
-        model="gpt-6-luna",
-        input=prompt,
-    )
+class OpenAIModel:
+    """A class for interacting with OpenAI models."""
 
-    return response.output_text
+    def __init__(self):
+        """Initialize a client that can be used to make a series of calls."""
+        self.client = OpenAI()
+        self.model="gpt-6-luna"
+
+    def get_response(self, prompt=""):
+        """Get a reponse to a prompt."""
+        response = self.client.responses.create(
+            model=self.model,
+            input=prompt,
+        )
+
+        return response.output_text
+
+def get_model():
+    """Allow junco to get a single long-lived OpenAI client."""
+    return OpenAIModel()
+
