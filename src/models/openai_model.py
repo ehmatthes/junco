@@ -2,4 +2,5 @@
 
 def get_response(prompt=""):
     """Get a reponse to a prompt."""
-    return "Hello from OpenAI model! (placeholder)"
+    response = "Hello from OpenAI model! (placeholder)"
+    return response

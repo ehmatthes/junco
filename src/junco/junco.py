@@ -51,7 +51,7 @@ class JuncoApp(App):
                 yield self.alert_box
 
             # Right column.
-            self.running_conv_box = RichLog(auto_scroll=True)
+            self.running_conv_box = RichLog(auto_scroll=True, wrap=True)
             self.running_conv_box.border_title = "Running conversation"
             yield self.running_conv_box
             
