@@ -17,6 +17,9 @@ class JuncoApp(App):
         self.project_dir = project_dir
         self.title = f"Junco - {self.project_dir}"
 
+        # Initialize the running conversation.
+        self.running_conversation = ""
+
     def on_mount(self) -> None:
         """Start junco in light mode."""
         self.theme = "textual-light"
@@ -32,7 +35,8 @@ class JuncoApp(App):
                 self.prompt_box.border_title = "My messages"
                 yield self.prompt_box
 
-                yield Button("Submit", variant="primary", compact=True)
+                yield Button("Submit", variant="primary", compact=True,
+                    action="app.submit_prompt")
 
                 self.tool_call_box = Static()
                 self.tool_call_box.border_title = "Tool calls"
@@ -48,6 +52,16 @@ class JuncoApp(App):
             yield self.running_conv_box
             
         yield Footer()
+
+    def action_submit_prompt(self):
+        """Submit the user's prompt to the model."""
+        # Append the prompt to the running conversation.
+        msg = f"\n\nMe:\n\n{self.prompt_box.text}"
+        self.running_conversation += msg
+
+        # Show the updated running conversation in its box.
+        self.running_conv_box.update(content=self.running_conversation)
+
 
     def action_toggle_dark(self) -> None:
         """Toggle light and dark mode."""
