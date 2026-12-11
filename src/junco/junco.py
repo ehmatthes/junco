@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 
 from textual.app import App, ComposeResult
-from textual.widgets import Header, Footer, Static
+from textual.widgets import Header, Footer, Static, TextArea
 from textual.containers import Horizontal, Vertical
 
 class JuncoApp(App):
@@ -28,7 +28,7 @@ class JuncoApp(App):
         with Horizontal(classes="columns"):
             # Left column.
             with Vertical(classes="rows"):
-                self.prompt_box = Static()
+                self.prompt_box = TextArea()
                 self.prompt_box.border_title = "My messages"
                 yield self.prompt_box
 
