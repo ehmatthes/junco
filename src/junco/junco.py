@@ -72,6 +72,9 @@ class JuncoApp(App):
         # Submit prompt to the model.
         self.get_model_response(prompt)
 
+        # Return focus to the prompt box.
+        self.prompt_box.focus()
+
 
     def action_toggle_dark(self) -> None:
         """Toggle light and dark mode."""
