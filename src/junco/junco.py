@@ -62,6 +62,9 @@ class JuncoApp(App):
         # Show the updated running conversation in its box.
         self.running_conv_box.update(content=self.running_conversation)
 
+        # Clear the prompt box.
+        self.prompt_box.clear()
+
 
     def action_toggle_dark(self) -> None:
         """Toggle light and dark mode."""
