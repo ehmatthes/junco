@@ -6,12 +6,17 @@ class OpenAIModel:
     """A class for interacting with OpenAI models."""
 
     def __init__(self):
-        pass
+        """Initialize a client that can be used to make a series of calls."""
+        self.client = OpenAI()
+        self.model="gpt-6-luna"
 
     def get_response(self, prompt=""):
         """Get a reponse to a prompt."""
-        response = "Hello from OpenAI! (placeholder)"
-        return response
+        response = self.client.responses.create(
+            model=self.model,
+            input=prompt,
+        )
+        return response.output_text
 
 def get_model():
     # Return an instance of the model that Junco can use.
