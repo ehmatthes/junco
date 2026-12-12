@@ -33,7 +33,7 @@ class JuncoApp(App):
                 yield self.prompt_box
 
                 yield Button("Submit", variant="primary", compact=True,
-                    action="")
+                    action="app.submit_prompt")
 
                 self.tool_call_box = Static()
                 self.tool_call_box.border_title = "Tool calls"
@@ -44,11 +44,21 @@ class JuncoApp(App):
                 yield self.alert_box
 
             # Right column.
-            self.running_conv_box = Static()
+            self.running_conv_box = RichLog(auto_scroll=True, wrap=True)
             self.running_conv_box.border_title = "Running conversation"
             yield self.running_conv_box
             
         yield Footer()
+
+    def action_submit_prompt(self):
+        """Submit the user's prompt to the model."""
+        # Write the prompt to the running conversation.
+        prompt = self.prompt_box.text
+        msg = f"\nMe:\n{prompt}"
+        self.running_conv_box.write(content=msg)
+
+        # Clear the prompt box.
+        self.prompt_box.clear()
 
     def action_toggle_dark(self) -> None:
         """Toggle light and dark mode."""
