@@ -8,11 +8,11 @@ class OpenAIModel:
     def __init__(self):
         """Initialize a client that can be used to make a series of calls."""
         self.client = OpenAI()
-        self.model="gpt-6-luna"
+        self.model = "gpt-6-luna"
         self.previous_response_id = None
 
     def get_response(self, prompt=""):
-        """Get a reponse to a prompt."""
+        """Get a response to a prompt."""
         kwargs = {
             "model": self.model,
             "input": prompt,
