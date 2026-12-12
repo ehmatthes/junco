@@ -9,7 +9,10 @@ class JuncoApp(App):
     """A Textual app that serves as a simple harness for AI models."""
 
     CSS_PATH = "junco.tcss"
-    BINDINGS = [("d", "toggle_dark", "Toggle dark mode")]
+    BINDINGS = [
+        ("d", "toggle_dark", "Toggle dark mode"),
+        ("ctrl+s", "submit_prompt", "Submit prompt"),
+    ]
 
     def __init__(self, project_dir):
         """Initialize startup attributes."""
