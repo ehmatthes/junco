@@ -32,6 +32,9 @@ class JuncoApp(App):
                 self.prompt_box.border_title = "My messages"
                 yield self.prompt_box
 
+                yield Button("Submit", variant="primary", compact=True,
+                    action="")
+
                 self.tool_call_box = Static()
                 self.tool_call_box.border_title = "Tool calls"
                 yield self.tool_call_box
