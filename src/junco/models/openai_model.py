@@ -9,13 +9,25 @@ class OpenAIModel:
         """Initialize a client that can be used to make a series of calls."""
         self.client = OpenAI()
         self.model="gpt-6-luna"
+        self.previous_response_id = None
 
     def get_response(self, prompt=""):
         """Get a reponse to a prompt."""
-        response = self.client.responses.create(
-            model=self.model,
-            input=prompt,
-        )
+        if self.previous_response_id:
+            response = self.client.responses.create(
+                model=self.model,
+                input=prompt,
+                previous_response_id=self.previous_response_id
+            )
+        else:
+            response = self.client.responses.create(
+                model=self.model,
+                input=prompt,
+            )
+
+        # Store the current response id for the next call.
+        self.previous_response_id = response.id
+
         return response.output_text
 
 def get_model():
