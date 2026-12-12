@@ -17,7 +17,7 @@ class OpenAIModel:
             "model": self.model,
             "input": prompt,
         }
-        if self.previous_response_id:
+        if self.previous_response_id is not None:
             kwargs["previous_response_id"] = self.previous_response_id
 
         response = self.client.responses.create(**kwargs)
