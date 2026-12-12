@@ -19,7 +19,6 @@ class OpenAIModel:
         }
         if self.previous_response_id is not None:
             kwargs["previous_response_id"] = self.previous_response_id
-
         response = self.client.responses.create(**kwargs)
 
         # Store the current response id for the next call.
