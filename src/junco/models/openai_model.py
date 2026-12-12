@@ -13,17 +13,14 @@ class OpenAIModel:
 
     def get_response(self, prompt=""):
         """Get a reponse to a prompt."""
+        kwargs = {
+            "model": self.model,
+            "input": prompt,
+        }
         if self.previous_response_id:
-            response = self.client.responses.create(
-                model=self.model,
-                input=prompt,
-                previous_response_id=self.previous_response_id
-            )
-        else:
-            response = self.client.responses.create(
-                model=self.model,
-                input=prompt,
-            )
+            kwargs["previous_response_id"] = self.previous_response_id
+
+        response = self.client.responses.create(**kwargs)
 
         # Store the current response id for the next call.
         self.previous_response_id = response.id
