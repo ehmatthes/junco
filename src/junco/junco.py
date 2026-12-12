@@ -70,7 +70,10 @@ class JuncoApp(App):
         self.prompt_box.clear()
 
         # Submit prompt to the model.
-        self.get_model_response(prompt)
+        self.call_after_refresh(
+            self.get_model_response,
+            prompt,
+        )
 
         # Return focus to the prompt box.
         self.prompt_box.focus()
